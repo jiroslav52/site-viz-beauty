@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Вход — админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    .login {
+      width: 100%;
+      max-width: 380px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .login__head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .login__mark {
+      display: inline-grid;
+      place-items: center;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--color-ink);
+      font-family: var(--font-display);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .login h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .login__sub {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+    .login__error {
+      background: #FBEEEA;
+      color: #8A3A2A;
+      border: 1px solid #F2D6CE;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .field + .field { margin-top: 16px; }
+    .login__submit { margin-top: 24px; width: 100%; }
+    .login__back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+    .login__back:hover { color: var(--color-ink); }
+  </style>
+</head>
+<body>
+  <form class="login" method="post" action="/admin/login" autocomplete="off">
+    <div class="login__head">
+      <div class="login__mark" aria-hidden="true">A·S</div>
+      <h1>Админ-панель</h1>
+      <div class="login__sub">Anna Sokolova · nail studio</div>
+    </div>
+
+    <div id="error" class="login__error" style="display:none;">Неверный логин или пароль</div>
+
+    <div class="field">
+      <label class="field__label" for="user">Логин</label>
+      <input id="user" name="user" type="text" required autofocus autocomplete="username" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="pass">Пароль</label>
+      <input id="pass" name="pass" type="password" required autocomplete="current-password" />
+    </div>
+
+    <button type="submit" class="btn btn--primary login__submit">Войти</button>
+    <a href="/" class="login__back">← На сайт</a>
+  </form>
+
+  <script>
+    if (new URLSearchParams(location.search).get('error')) {
+      document.getElementById('error').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

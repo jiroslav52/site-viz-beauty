@@ -1,0 +1,27 @@
+{
+  "name": "anna-sokolova-nail-studio",
+  "version": "1.0.0",
+  "description": "Сайт-визитка частного мастера маникюра с приёмом онлайн-заявок и админ-панелью.",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "hash": "node scripts/hash.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "memorystore": "^1.6.7",
+    "nodemailer": "^6.9.15",
+    "pg": "^8.13.0"
+  }
+}

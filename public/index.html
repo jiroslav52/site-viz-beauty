@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Анна Соколова — частный мастер маникюра в Санкт-Петербурге. Аппаратный маникюр, гель-лак, наращивание и дизайн ногтей в частном кабинете на Большой Конюшенной. Запись онлайн." />
+  <meta name="theme-color" content="#FAF7F4" />
+
+  <title>Анна Соколова — частный мастер маникюра в Санкт-Петербурге</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="#top" class="logo" aria-label="Анна Соколова — на главную">
+          <span class="logo__mark" aria-hidden="true">A·S</span>
+          <span class="logo__text">
+            <span class="logo__name">Anna Sokolova</span>
+            <span class="logo__sub">nail studio</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#about">О мастере</a></li>
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#price">Прайс</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <a href="#contact" class="btn btn--primary header__cta">Записаться</a>
+
+        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <ul class="mobile-menu__list">
+        <li><a href="#services" data-close>Услуги</a></li>
+        <li><a href="#about" data-close>О мастере</a></li>
+        <li><a href="#features" data-close>Преимущества</a></li>
+        <li><a href="#price" data-close>Прайс</a></li>
+        <li><a href="#reviews" data-close>Отзывы</a></li>
+        <li><a href="#contact" data-close>Контакты</a></li>
+        <li><a href="#contact" class="btn btn--primary btn--block" data-close>Записаться</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__text">
+            <span class="eyebrow">Частный кабинет · Санкт-Петербург</span>
+            <h1 class="hero__title">Маникюр, в&nbsp;котором хочется задержаться взглядом</h1>
+            <p class="lead hero__sub">
+              Аппаратный маникюр в&nbsp;частном кабинете на&nbsp;Большой Конюшенной. Покрытие держится до&nbsp;4&nbsp;недель, одна запись&nbsp;— один клиент. Без спешки и&nbsp;навязанного дизайна.
+            </p>
+            <div class="hero__actions">
+              <a href="#contact" class="btn btn--primary btn--lg">Записаться</a>
+              <a href="#services" class="btn btn--secondary btn--lg">Посмотреть услуги</a>
+            </div>
+            <div class="hero__meta">
+              <span class="hero__meta-dot" aria-hidden="true"></span>
+              Отвечаю в&nbsp;WhatsApp в&nbsp;течение часа · Без предоплаты
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <img
+              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+              alt="Аккуратный маникюр в светлых нюдовых тонах"
+              loading="eager"
+              width="800" height="1000"
+            />
+            <span class="hero__badge">Свободно на&nbsp;этой неделе</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Услуги</span>
+          <h2>Четыре направления, одно качество</h2>
+          <p class="lead">
+            Беру одну запись в&nbsp;слот, чтобы каждый этап был сделан спокойно и&nbsp;аккуратно.
+          </p>
+        </div>
+
+        <div class="services__grid">
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21V10a3 3 0 0 1 6 0v11" />
+                <path d="M9 14h6" />
+                <path d="M12 3v4" />
+              </svg>
+            </div>
+            <h3>Классический маникюр</h3>
+            <p class="service-card__desc">
+              Аккуратная аппаратная техника без замачивания и&nbsp;боли. Кутикула остаётся целой, форма&nbsp;— ровной.
+            </p>
+            <div class="service-card__meta">
+              <strong>от&nbsp;2&nbsp;200&nbsp;₽</strong>
+              <span class="dot" aria-hidden="true"></span>
+              <span>60&nbsp;мин</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 21h14" />
+                <path d="M7 21V8a5 5 0 0 1 10 0v13" />
+                <path d="M12 13v4" />
+              </svg>
+            </div>
+            <h3>Покрытие гель-лаком</h3>
+            <p class="service-card__desc">
+              Тонкое стойкое покрытие из&nbsp;палитры CND и&nbsp;Kodi. Держится до&nbsp;4&nbsp;недель — без сколов и&nbsp;отслоек.
+            </p>
+            <div class="service-card__meta">
+              <strong>от&nbsp;3&nbsp;500&nbsp;₽</strong>
+              <span class="dot" aria-hidden="true"></span>
+              <span>120&nbsp;мин</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 21V9c0-3 2.5-6 6-6s6 3 6 6v12" />
+                <path d="M9 9h6" />
+              </svg>
+            </div>
+            <h3>Наращивание</h3>
+            <p class="service-card__desc">
+              Моделирование на&nbsp;верхних формах. Тонкие, лёгкие ногти — удобно печатать, открывать молнию и&nbsp;жить обычной жизнью.
+            </p>
+            <div class="service-card__meta">
+              <strong>от&nbsp;4&nbsp;500&nbsp;₽</strong>
+              <span class="dot" aria-hidden="true"></span>
+              <span>180&nbsp;мин</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.4 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-.5L12 3z" />
+              </svg>
+            </div>
+            <h3>Дизайн ногтей</h3>
+            <p class="service-card__desc">
+              Френч, авторская роспись, втирки и&nbsp;минималистичные акценты. Подберём то, что подойдёт именно к&nbsp;вашему образу.
+            </p>
+            <div class="service-card__meta">
+              <strong>от&nbsp;500&nbsp;₽</strong>
+              <span class="dot" aria-hidden="true"></span>
+              <span>за&nbsp;палец</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="about__grid">
+
+          <div class="about__media">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80"
+              alt="Портрет мастера Анны Соколовой"
+              loading="lazy"
+              width="800" height="1000"
+            />
+          </div>
+
+          <div class="about__text">
+            <span class="eyebrow">О мастере</span>
+            <h2 class="about__title">Анна Соколова</h2>
+            <p>
+              Я частный мастер маникюра в&nbsp;Санкт-Петербурге. Семь лет назад окончила школу Kodi&nbsp;Professional и&nbsp;с&nbsp;тех пор каждый день делаю руки чуть аккуратнее.
+            </p>
+            <p>
+              В&nbsp;моём кабинете нет конвейера: одна запись — один клиент. Я&nbsp;успеваю спокойно обработать инструмент, поговорить и&nbsp;сделать работу так, как сделала&nbsp;бы для&nbsp;себя.
+            </p>
+            <p>
+              Работаю только с&nbsp;проверенными брендами&nbsp;— CND, Kodi и&nbsp;Luna. Стерилизация в&nbsp;сухожаре и&nbsp;крафт-пакетах, всё вскрываю при&nbsp;вас.
+            </p>
+
+            <div class="about__stats" role="list" aria-label="Опыт и цифры">
+              <div class="about__stat" role="listitem">
+                <div class="about__stat-num">7</div>
+                <div class="about__stat-label">лет опыта</div>
+              </div>
+              <div class="about__stat" role="listitem">
+                <div class="about__stat-num">300+</div>
+                <div class="about__stat-label">клиентов</div>
+              </div>
+              <div class="about__stat" role="listitem">
+                <div class="about__stat-num">50+</div>
+                <div class="about__stat-label">техник дизайна</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Почему выбирают меня</span>
+          <h2>Шесть причин, по&nbsp;которым ко&nbsp;мне возвращаются</h2>
+        </div>
+
+        <div class="features__grid">
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">Стерильность без&nbsp;компромиссов</h3>
+              <p class="feature__text">Сухожар, крафт-пакеты, одноразовые расходники. Упаковку вскрываю при&nbsp;вас.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">Запись минута в&nbsp;минуту</h3>
+              <p class="feature__text">Не&nbsp;задерживаю и&nbsp;не&nbsp;переношу — ваше время остаётся вашим.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">Подход под&nbsp;ваш образ</h3>
+              <p class="feature__text">Форму, длину и&nbsp;оттенок подбираю под&nbsp;стиль и&nbsp;ритм вашей&nbsp;жизни.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.8 7.1 17.2 8 11.7 4 7.8l5.5-.8L12 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">Премиум-материалы</h3>
+              <p class="feature__text">CND, Kodi и&nbsp;Luna — гипоаллергенные базы и&nbsp;стойкие покрытия.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-8-4.5-8-11a8 8 0 1 1 16 0c0 6.5-8 11-8 11z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">В&nbsp;двух минутах от&nbsp;метро</h3>
+              <p class="feature__text">Центр города, тихий двор и&nbsp;свой подъезд. Удобно в&nbsp;любое время.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12c0-4.5 3.5-8 8-8s8 3.5 8 8" />
+                <path d="M4 12c0 4.5 3.5 8 8 8" />
+                <path d="M16 16l4 4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="feature__title">Бережное снятие покрытия</h3>
+              <p class="feature__text">Только аппаратом, без&nbsp;замачивания — ногти остаются крепкими.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ PRICE ============ -->
+    <section class="section section--alt" id="price">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Прайс</span>
+          <h2>Понятная стоимость без&nbsp;звёздочек</h2>
+          <p class="lead">
+            Финальная цена зависит только от&nbsp;состояния ногтей и&nbsp;сложности дизайна — никаких сюрпризов на&nbsp;кассе.
+          </p>
+        </div>
+
+        <div class="price__sheet">
+
+          <div class="price-group">
+            <h3 class="price-group__title">Маникюр</h3>
+            <div class="price-row">
+              <span class="price-row__name">Классический аппаратный маникюр</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">2&nbsp;200&nbsp;₽</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Мужской маникюр</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">2&nbsp;000&nbsp;₽</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Снятие покрытия другого мастера</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">500&nbsp;₽</span>
+            </div>
+          </div>
+
+          <div class="price-group">
+            <h3 class="price-group__title">Покрытие</h3>
+            <div class="price-row">
+              <span class="price-row__name">Маникюр + покрытие гель-лаком</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">3&nbsp;500&nbsp;₽</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Укрепление гелем под&nbsp;покрытие</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">+&nbsp;700&nbsp;₽</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Французский / лунный маникюр</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">+&nbsp;600&nbsp;₽</span>
+            </div>
+          </div>
+
+          <div class="price-group">
+            <h3 class="price-group__title">Наращивание</h3>
+            <div class="price-row">
+              <span class="price-row__name">Наращивание на&nbsp;формы (стандартная длина)</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">4&nbsp;500&nbsp;₽</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Коррекция нарощенных ногтей</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">3&nbsp;800&nbsp;₽</span>
+            </div>
+          </div>
+
+          <div class="price-group">
+            <h3 class="price-group__title">Дизайн</h3>
+            <div class="price-row">
+              <span class="price-row__name">Стразы, втирка, фольга</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">от&nbsp;100&nbsp;₽ / ноготь</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Авторская роспись</span>
+              <span class="price-row__dots" aria-hidden="true"></span>
+              <span class="price-row__value">от&nbsp;500&nbsp;₽ / ноготь</span>
+            </div>
+          </div>
+
+          <p class="price__note">
+            На&nbsp;первой записи рассчитаю итоговую стоимость до&nbsp;начала работы и&nbsp;согласую с&nbsp;вами.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Отзывы</span>
+          <h2>Что говорят клиенты</h2>
+        </div>
+
+        <div class="reviews__grid">
+
+          <article class="review">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">
+              Хожу к&nbsp;Анне два года. Маникюр держится ровно четыре недели — прихожу не&nbsp;из-за&nbsp;сколов, а&nbsp;потому что ногти отросли. После прежних мастеров это до&nbsp;сих пор удивляет.
+            </p>
+            <div class="review__meta">
+              <span class="review__author">Мария К.</span>
+              <span>· март 2026</span>
+            </div>
+          </article>
+
+          <article class="review">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">
+              Сделала первое наращивание у&nbsp;Анны после страшилок про&nbsp;«толстые когти». Получились тонкие и&nbsp;удобные — печатаю и&nbsp;ничего не&nbsp;цепляется. Уже записалась на&nbsp;коррекцию.
+            </p>
+            <div class="review__meta">
+              <span class="review__author">Екатерина Л.</span>
+              <span>· февраль 2026</span>
+            </div>
+          </article>
+
+          <article class="review">
+            <span class="review__mark" aria-hidden="true">“</span>
+            <p class="review__text">
+              В&nbsp;кабинете спокойно, ничего не&nbsp;отвлекает. Видно, что всё стерильно — пакеты вскрывают при&nbsp;тебе. Возвращаюсь каждые три недели и&nbsp;всегда ухожу с&nbsp;идеальными руками.
+            </p>
+            <div class="review__meta">
+              <span class="review__author">Ольга Д.</span>
+              <span>· январь 2026</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact__grid">
+
+          <div class="contact__info">
+            <div class="contact__head">
+              <span class="eyebrow">Контакты</span>
+              <h2 class="contact__title">Запишитесь на&nbsp;удобное время</h2>
+              <p class="contact__intro">
+                Напишите в&nbsp;любой мессенджер или оставьте заявку через форму. Отвечу в&nbsp;течение часа и&nbsp;подтвержу запись.
+              </p>
+            </div>
+
+            <ul class="contact__list">
+              <li class="contact__item">
+                <span class="contact__item-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-7-7.5-7-12a7 7 0 1 1 14 0c0 4.5-7 12-7 12z" />
+                    <circle cx="12" cy="9" r="2.5" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="contact__item-label">Адрес</span>
+                  <span class="contact__item-value">Санкт-Петербург, ул.&nbsp;Большая Конюшенная, 12, кабинет&nbsp;4</span>
+                </span>
+              </li>
+
+              <li class="contact__item">
+                <span class="contact__item-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="contact__item-label">Телефон</span>
+                  <span class="contact__item-value"><a href="tel:+79110001122">+7&nbsp;(911)&nbsp;000-11-22</a></span>
+                </span>
+              </li>
+
+              <li class="contact__item">
+                <span class="contact__item-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.5 8.5 0 1 1-3.5-6.9L21 3l-1.6 3.4A8.5 8.5 0 0 1 21 11.5z" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="contact__item-label">Мессенджеры</span>
+                  <span class="contact__item-value">
+                    <a href="#">WhatsApp</a> · <a href="#">Telegram</a> · <a href="#">Instagram</a>
+                  </span>
+                </span>
+              </li>
+
+              <li class="contact__item">
+                <span class="contact__item-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="contact__item-label">Часы работы</span>
+                  <span class="contact__item-value">Пн–Сб · 10:00 – 20:00</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form" id="bookingForm" action="/api/bookings" method="post" novalidate>
+            <h3 class="form__title">Оставить заявку</h3>
+
+            <!-- honeypot для ботов: люди не видят, боты заполняют -->
+            <div class="hp" aria-hidden="true">
+              <label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label class="field__label" for="name">Имя</label>
+                <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label class="field__label" for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="email">Email <span style="text-transform:none; letter-spacing:0; color:var(--color-faint); font-weight:400;">— необязательно</span></label>
+                <input type="email" id="email" name="email" placeholder="чтобы прислать подтверждение" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="service">Услуга</label>
+                <select id="service" name="service">
+                  <option>Классический маникюр</option>
+                  <option>Маникюр + покрытие гель-лаком</option>
+                  <option>Наращивание</option>
+                  <option>Дизайн / роспись</option>
+                  <option>Не уверена — подскажите</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="message">Удобная дата и&nbsp;комментарий</label>
+                <textarea id="message" name="message" placeholder="Например: пятница после 17:00, хочу нюдовое покрытие"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block btn--lg form__submit">Записаться</button>
+            <p class="form__note">
+              Перезвоню в&nbsp;течение часа, чтобы подтвердить время. Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой&nbsp;конфиденциальности</a>.
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="#top" class="logo" aria-label="На главную">
+          <span class="logo__mark" aria-hidden="true">A·S</span>
+          <span class="logo__text">
+            <span class="logo__name">Anna Sokolova</span>
+            <span class="logo__sub">nail studio</span>
+          </span>
+        </a>
+
+        <p class="footer__copy">© 2026 Анна Соколова · Частный кабинет маникюра в&nbsp;Санкт-Петербурге</p>
+
+        <div class="footer__social" aria-label="Социальные сети">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 4L3 11l6 2 2 6 4-4 5 4 1-15z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <a href="#">Политика конфиденциальности</a> · Дизайн и&nbsp;вёрстка — частный проект
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast для уведомлений после отправки формы -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Заявки — админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { background: var(--color-bg); padding-bottom: 80px; }
+
+    .admin-header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 16px var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .admin-header__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.02em;
+    }
+    .admin-header__user {
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+    .logout-form { display: inline; }
+    .btn--ghost {
+      background: transparent;
+      color: var(--color-muted);
+      border: 1px solid var(--color-border-strong);
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+    .btn--ghost:hover { background: var(--color-surface-alt); color: var(--color-ink); }
+
+    .admin-main {
+      max-width: var(--container);
+      margin: 32px auto;
+      padding: 0 var(--container-pad);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 768px) {
+      .stats { grid-template-columns: repeat(5, 1fr); }
+    }
+    .stat {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .stat__num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--color-ink);
+    }
+    .stat__label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-top: 8px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--color-ink);
+      transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .chip:hover { border-color: var(--color-accent); }
+    .chip.is-active {
+      background: var(--color-ink);
+      color: var(--color-bg);
+      border-color: var(--color-ink);
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--color-divider);
+      vertical-align: top;
+    }
+    th {
+      background: var(--color-surface-alt);
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    td.date  { white-space: nowrap; color: var(--color-muted); font-size: 13px; }
+    td.name  { font-weight: 500; }
+    td.phone a, td.email a { color: var(--color-ink); border-bottom: 1px dashed var(--color-border-strong); }
+    td.phone a:hover, td.email a:hover { color: var(--color-accent-strong); border-color: var(--color-accent); }
+    td.email { font-size: 13px; word-break: break-all; max-width: 180px; }
+    td.msg {
+      max-width: 260px;
+      color: var(--color-muted);
+      font-size: 13px;
+    }
+
+    .status-select {
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+    .status-select.is-new       { border-color: #C9A99B; }
+    .status-select.is-confirmed { border-color: #8BAE8B; }
+    .status-select.is-done      { border-color: #A3A3A3; color: var(--color-muted); }
+    .status-select.is-cancelled { border-color: #C5806F; color: #8A3A2A; }
+
+    .empty {
+      padding: 64px 20px;
+      text-align: center;
+      color: var(--color-muted);
+    }
+    .empty__title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--color-ink);
+      margin-bottom: 8px;
+    }
+
+    /* Mobile: карточки вместо таблицы */
+    @media (max-width: 767px) {
+      .table-wrap { background: transparent; border: none; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+      td { padding: 4px 0; border: none; }
+      td::before {
+        content: attr(data-label);
+        display: inline-block;
+        width: 90px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header__title">Заявки</div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span class="admin-header__user" id="userLabel"></span>
+      <a href="/" class="btn btn--ghost">На сайт</a>
+      <form class="logout-form" method="post" action="/admin/logout">
+        <button type="submit" class="btn btn--ghost">Выйти</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="stats" id="stats" aria-label="Сводка">
+      <div class="stat"><div class="stat__num" data-stat="total">—</div><div class="stat__label">Всего</div></div>
+      <div class="stat"><div class="stat__num" data-stat="new">—</div><div class="stat__label">Новых</div></div>
+      <div class="stat"><div class="stat__num" data-stat="confirmed">—</div><div class="stat__label">Подтверждено</div></div>
+      <div class="stat"><div class="stat__num" data-stat="done">—</div><div class="stat__label">Выполнено</div></div>
+      <div class="stat"><div class="stat__num" data-stat="cancelled">—</div><div class="stat__label">Отменено</div></div>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="Фильтр по статусу">
+      <button class="chip is-active" data-filter="all">Все</button>
+      <button class="chip" data-filter="new">Новые</button>
+      <button class="chip" data-filter="confirmed">Подтверждённые</button>
+      <button class="chip" data-filter="done">Выполненные</button>
+      <button class="chip" data-filter="cancelled">Отменённые</button>
+    </div>
+
+    <div class="table-wrap" id="tableWrap">
+      <div class="empty" id="loading">
+        <div class="empty__title">Загружаем заявки…</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var STATUS_LABELS = {
+      new:       'Новая',
+      confirmed: 'Подтверждена',
+      done:      'Выполнена',
+      cancelled: 'Отменена'
+    };
+    var STATUSES = ['new','confirmed','done','cancelled'];
+    var currentFilter = 'all';
+
+    function fmtDate(iso) {
+      if (!iso) return '';
+      var d = new Date(iso.replace(' ', 'T') + 'Z');
+      if (isNaN(d)) return iso;
+      return d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    function esc(s) {
+      return (s == null ? '' : String(s))
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderStats(stats) {
+      document.querySelectorAll('[data-stat]').forEach(function (el) {
+        el.textContent = stats[el.dataset.stat] != null ? stats[el.dataset.stat] : 0;
+      });
+    }
+
+    function renderTable(items) {
+      var wrap = document.getElementById('tableWrap');
+      if (!items.length) {
+        wrap.innerHTML =
+          '<div class="empty"><div class="empty__title">Пока тихо</div>' +
+          'Здесь появятся заявки, когда клиенты заполнят форму на сайте.</div>';
+        return;
+      }
+      var rows = items.map(function (b) {
+        var optsHtml = STATUSES.map(function (s) {
+          return '<option value="' + s + '"' + (s === b.status ? ' selected' : '') + '>' + STATUS_LABELS[s] + '</option>';
+        }).join('');
+        var emailCell = b.email
+          ? '<a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a>'
+          : '<span style="color:#9A918C;">—</span>';
+        return (
+          '<tr data-id="' + b.id + '">' +
+          '  <td class="date" data-label="Дата">' + esc(fmtDate(b.created_at)) + '</td>' +
+          '  <td class="name" data-label="Имя">' + esc(b.name) + '</td>' +
+          '  <td class="phone" data-label="Телефон"><a href="tel:' + esc(b.phone) + '">' + esc(b.phone) + '</a></td>' +
+          '  <td class="email" data-label="Email">' + emailCell + '</td>' +
+          '  <td data-label="Услуга">' + esc(b.service) + '</td>' +
+          '  <td class="msg" data-label="Комментарий">' + esc(b.message || '—') + '</td>' +
+          '  <td data-label="Статус">' +
+          '    <select class="status-select is-' + b.status + '" data-id="' + b.id + '">' + optsHtml + '</select>' +
+          '  </td>' +
+          '</tr>'
+        );
+      }).join('');
+      wrap.innerHTML =
+        '<table>' +
+        '  <thead><tr>' +
+        '    <th>Дата</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Услуга</th><th>Комментарий</th><th>Статус</th>' +
+        '  </tr></thead>' +
+        '  <tbody>' + rows + '</tbody>' +
+        '</table>';
+
+      wrap.querySelectorAll('.status-select').forEach(function (sel) {
+        sel.addEventListener('change', onStatusChange);
+      });
+    }
+
+    async function load() {
+      var url = '/api/bookings' + (currentFilter !== 'all' ? '?status=' + currentFilter : '');
+      try {
+        var res = await fetch(url, { credentials: 'same-origin' });
+        if (res.status === 401) { location.href = '/admin/login'; return; }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
+        renderStats(data.stats || {});
+        renderTable(data.items || []);
+      } catch (err) {
+        document.getElementById('tableWrap').innerHTML =
+          '<div class="empty"><div class="empty__title">Не удалось загрузить</div>' + esc(err.message) + '</div>';
+      }
+    }
+
+    async function onStatusChange(e) {
+      var sel = e.currentTarget;
+      var id = sel.dataset.id;
+      var status = sel.value;
+      var prev = sel.dataset.prev || sel.options[0].value;
+      sel.disabled = true;
+      try {
+        var res = await fetch('/api/bookings/' + id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ status: status })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        sel.className = 'status-select is-' + status;
+        sel.dataset.prev = status;
+        // обновим только статистику, без перерисовки таблицы
+        var statsRes = await fetch('/api/bookings' + (currentFilter !== 'all' ? '?status=' + currentFilter : ''), { credentials: 'same-origin' });
+        if (statsRes.ok) {
+          var d = await statsRes.json();
+          renderStats(d.stats || {});
+        }
+      } catch (err) {
+        sel.value = prev;
+        alert('Не удалось сохранить: ' + err.message);
+      } finally {
+        sel.disabled = false;
+      }
+    }
+
+    document.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-active'); });
+        chip.classList.add('is-active');
+        currentFilter = chip.dataset.filter;
+        load();
+      });
+    });
+
+    load();
+  </script>
+</body>
+</html>
